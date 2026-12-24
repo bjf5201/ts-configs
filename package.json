@@ -28,6 +28,15 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "tsx --env-file-if-exists=.env.test --test --test-concurrency=1 test/**/*.test.ts"
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "docs": "pnpm -r docs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }

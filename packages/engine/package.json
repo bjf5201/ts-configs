@@ -1,0 +1,10 @@
+{
+  "name": "@ts-configs/engine",
+  "version": "0.1.0",
+  "description": "Engine behind `@ts-configs` that is responsible for module discovery, validation, composition, and generation logic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --env-file-if-exists=.env.test --test test/**/*.test.ts"
+  }
+}
