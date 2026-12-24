@@ -1,11 +1,17 @@
 # Implementation roadmap
 
+## Backlog
+
+[See Backlog here](backlog.md)
+
+## Milestones
+
 1. Design the module manifest format --> CURRENT STEP
-   - Define the manifest schema.
-   - Establish profiles vs. capabilities.
-   - Define module dependencies and compatibility.
-   - Define how modules contribute files, dependencies, scripts, and configuration.
-   - Establish conflict-resolution rules.
+   - [x] Define the manifest schema.
+   - [ ] Establish profiles vs. features.
+   - ~~Define module dependencies and compatibility.~~
+   - ~~Define how modules contribute files, dependencies, scripts, and configuration.~~
+   - ~~Establish conflict-resolution rules.~~  [^1]
 2. Establish the pnpm workspace
    - Create the monorepo structure.
    - Set up the scaffolding engine package.
@@ -80,7 +86,7 @@ typescript-scaffolder/
 │       │   ├── library/
 │       │   └── cli/
 │       │
-│       └── capabilities/
+│       └── features/
 │           ├── react/
 │           ├── vue/
 │           ├── vite/
@@ -101,8 +107,19 @@ typescript-scaffolder/
 ```
 
 - The `./packages/cli` and `./packages/engine` will be separate workspace (NPM) packages.
-- CLI => handles user interaction
-- Engine => handles module discovery, validation, composition, and generation
 - Keep the `./packages/modules` as a single package which owns all the data/config inside for now
+  - CLI => handles user interaction via CLI interface
+  - Engine => handles module discovery, validation, composition, and generation logic
+  - Modules => holds the actual modules, **inititally only including the *profile* `core:base`**
 - So, there are three workspace packages:
-    1. `@
+    1. `@ts-configs/cli`
+    2. `@ts-configs/engine`
+    3. `@ts-configs/modules`
+
+## Profiles vs Features
+
+- **Profiles** are collections of configurations or dependencies?
+- **Features** include a *single* dependency or file/configuration.
+- **Features** can be a part of a **Profile**?
+
+[^1]: Saved these features for future development
