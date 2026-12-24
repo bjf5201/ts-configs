@@ -1,0 +1,33 @@
+{
+  "name": "ts-configs",
+  "version": "0.0.1",
+  "description": "TypeScript + Node project scaffolder (frontend, backend, libraries, CLIs)",
+  "keywords": [
+    "typescript",
+    "node",
+    "node.js",
+    "scaffolder",
+    "scaffold",
+    "modern",
+    "project",
+    "template"
+  ],
+  "homepage": "https://github.com/bjf5201/ts-configs#readme",
+  "bugs": {
+    "url": "https://github.com/bjf5201/ts-configs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bjf5201/ts-configs.git"
+  },
+  "license": "MIT",
+  "author": "Bethany Fannin <contact@bethanyfannin.com> (https://www.bethanyfannin.com/)",
+  "type": "module",
+  "main": "dist/index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "tsx --env-file-if-exists=.env.test --test --test-concurrency=1 test/**/*.test.ts"
+  }
+}
